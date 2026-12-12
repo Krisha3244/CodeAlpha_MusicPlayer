@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackWave - Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen" class="loading-screen">
+    <div class="loading-content">
+        <img src="images/blackwave-logo.jpg" alt="BlackWave Logo"
+             class="loading-logo">
+        <h1>Black<span>Wave</span></h1>
+        <p>YOUR MUSIC. YOUR WORLD.</p>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        <span class="loading-text">Preparing your music...</span>
+    </div>
+</div>
+
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="images/blackwave-logo.jpg"
+                 alt="BlackWave Logo" class="brand-logo">
+            <span>BlackWave</span>
+        </div>
+
+        <nav class="main-nav">
+            <button class="nav-link active" data-page="home">
+                <span class="nav-icon">⌂</span> Home
+            </button>
+
+            <button class="nav-link" data-page="search">
+                <span class="nav-icon">⌕</span> Search
+            </button>
+        </nav>
+
+        <div class="library-heading">
+            <span>YOUR LIBRARY</span>
+            <button id="createPlaylistBtn" title="Create playlist">＋</button>
+        </div>
+
+        <div id="sidebarPlaylists" class="sidebar-playlists"></div>
+
+        <div class="sidebar-bottom">Your music. Your world.</div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="history-buttons">
+                <button id="backBtn" title="Home">‹</button>
+                <button id="forwardBtn" title="Selected playlist">›</button>
+            </div>
+            <div class="topbar-label">YOUR MUSIC. YOUR WORLD.</div>
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page active-page">
+
+            <div class="hero">
+
+                <div class="hero-content">
+                    <span class="eyebrow">WELCOME TO BLACKWAVE</span>
+
+                    <h1>Feel every<br><span>frequency.</span></h1>
+
+                    <p>Your music, your moments, your own little universe.</p>
+
+                    <button id="heroPlayBtn" class="primary-btn">
+                        ▶ Play music
+                    </button>
+                </div>
+
+                <!-- YOUR ACTUAL LOGO ON HOME PAGE -->
+                <div class="hero-art">
+                    <div class="hero-logo-glow"></div>
+                    <img src="images/blackwave-logo.jpg"
+                         alt="BlackWave Logo"
+                         class="hero-logo">
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h2>Made for your mood</h2>
+                </div>
+
+                <button id="homeCreateBtn" class="text-btn">
+                    ＋ New playlist
+                </button>
+            </div>
+
+            <div id="playlistGrid" class="playlist-grid"></div>
+
+
+            <div class="section-heading tracks-heading">
+                <div>
+                    <span class="eyebrow">PICK UP THE VIBE</span>
+                    <h2>All songs</h2>
+                </div>
+            </div>
+
+            <div id="homeTracks" class="track-list"></div>
+
+        </section>
+
+
+        <!-- SEARCH PAGE -->
+        <section id="searchPage" class="page">
+
+            <div class="page-intro">
+                <span class="eyebrow">FIND YOUR SOUND</span>
+                <h1>Search</h1>
+                <p>Find a song, artist or playlist.</p>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text" id="searchInput"
+                       placeholder="What do you want to listen to?">
+            </div>
+
+            <div id="searchResults" class="search-results"></div>
+
+        </section>
+
+
+        <!-- PLAYLIST PAGE -->
+        <section id="playlistPage" class="page">
+
+            <div class="playlist-hero">
+
+                <div class="playlist-cover-wrap">
+                    <img id="playlistCover"
+                         src="Album Covers/Chill.jpg"
+                         alt="Playlist cover">
+
+                    <label class="cover-edit" for="playlistCoverInput">
+                        ✎ Change cover
+                    </label>
+
+                    <input type="file" id="playlistCoverInput"
+                           accept="image/*" hidden>
+                </div>
+
+                <div class="playlist-info">
+                    <span class="eyebrow">PLAYLIST</span>
+                    <h1 id="playlistTitle">Playlist name</h1>
+
+                    <p id="playlistDescription">
+                        Your favourite songs in one place.
+                    </p>
+
+                    <span id="playlistSongCount" class="song-count">
+                        0 songs
+                    </span>
+
+                    <div class="playlist-actions">
+                        <button id="playlistPlayBtn" class="primary-btn">
+                            ▶ Play
+                        </button>
+
+                        <label for="songUpload" class="secondary-btn">
+                            ＋ Add songs
+                        </label>
+
+                        <input type="file" id="songUpload"
+                               accept="audio/*" multiple hidden>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="section-heading playlist-track-heading">
+                <div>
+                    <span class="eyebrow">YOUR SELECTION</span>
+                    <h2>Tracks</h2>
+                </div>
+            </div>
+
+            <div id="playlistTracks" class="track-list"></div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- BOTTOM MUSIC PLAYER -->
+<footer class="player">
+
+    <div class="now-playing">
+        <img id="currentCover"
+             src="Album Covers/Chill.jpg" alt="Song cover">
+
+        <div class="now-playing-info">
+            <strong id="currentTitle">Choose a song</strong>
+            <span id="currentArtist">BlackWave</span>
+        </div>
+    </div>
+
+    <div class="player-center">
+
+        <div class="player-controls">
+            <button id="shuffleBtn" title="Shuffle">⤨</button>
+            <button id="previousBtn" title="Previous">|◀</button>
+            <button id="playPauseBtn" class="play-button" title="Play">▶</button>
+            <button id="nextBtn" title="Next">▶|</button>
+            <button id="repeatBtn" title="Repeat">↻</button>
+        </div>
+
+        <div class="progress-area">
+            <span id="currentTime">0:00</span>
+
+            <input type="range" id="progressBar"
+                   min="0" max="100" value="0">
+
+            <span id="duration">0:00</span>
+        </div>
+
+    </div>
+
+    <div class="player-volume">
+        <span>♪</span>
+        <input type="range" id="volumeBar"
+               min="0" max="1" step="0.01" value="0.8">
+    </div>
+
+</footer>
+
+<audio id="audio"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
